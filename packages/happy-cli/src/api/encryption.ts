@@ -162,7 +162,7 @@ export function decryptWithDataKey(bundle: Uint8Array, dataKey: Uint8Array): any
   const ciphertext = bundle.slice(13, bundle.length - 16);
 
   try {
-    const decipher = createDecipheriv('aes-256-gcm', dataKey, nonce);
+    const decipher = createDecipheriv('aes-256-gcm', dataKey, nonce, { authTagLength: 16 });
     decipher.setAuthTag(authTag);
 
     const decrypted = Buffer.concat([

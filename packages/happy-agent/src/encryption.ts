@@ -107,7 +107,7 @@ export function decryptWithDataKey(bundle: Uint8Array, dataKey: Uint8Array): unk
     const ciphertext = bundle.slice(13, bundle.length - 16);
 
     try {
-        const decipher = createDecipheriv('aes-256-gcm', dataKey, nonce);
+        const decipher = createDecipheriv('aes-256-gcm', dataKey, nonce, { authTagLength: 16 });
         decipher.setAuthTag(authTag);
         const decrypted = Buffer.concat([decipher.update(ciphertext), decipher.final()]);
         return JSON.parse(new TextDecoder().decode(decrypted));
@@ -203,4 +203,3 @@ export function decryptBoxBundle(bundle: Uint8Array, recipientSecretKey: Uint8Ar
     const decrypted = tweetnacl.box.open(ciphertext, nonce, ephemeralPublicKey, recipientSecretKey);
     return decrypted ? new Uint8Array(decrypted) : null;
 }
-
