@@ -9,6 +9,7 @@ const bundleId = {
     preview: "com.slopus.happy.preview",
     production: "com.ex3ndr.happy"
 }[variant];
+const googleServicesFile = process.env.GOOGLE_SERVICES_FILE;
 
 export default {
     expo: {
@@ -55,7 +56,7 @@ export default {
             ],
             edgeToEdgeEnabled: true,
             package: bundleId,
-            googleServicesFile: "./google-services.json",
+            ...(googleServicesFile ? { googleServicesFile } : {}),
             intentFilters: variant === 'production' ? [
                 {
                     "action": "VIEW",

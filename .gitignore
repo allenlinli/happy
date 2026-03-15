@@ -12,6 +12,8 @@ expo-env.d.ts
 /android
 /packages/happy-app/ios
 /packages/happy-app/android
+/packages/happy-app/google-services.json
+/packages/happy-app/google-services.local.json
 
 # Native
 .kotlin/
