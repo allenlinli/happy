@@ -12,9 +12,18 @@ spec:
       labels:
         app: happy-app
     spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: happy-app
         image: docker.korshakov.com/happy-app:{version}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
         ports:
         - containerPort: 80
         livenessProbe:
