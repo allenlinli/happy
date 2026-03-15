@@ -25,5 +25,10 @@
             "**/react-native-incall-manager/**"
         ]
     },
+    "resolutions": {
+        "dompurify": "3.3.3",
+        "prismjs": "1.30.0",
+        "rollup": "4.59.0"
+    },
     "packageManager": "yarn@1.22.22"
 }
