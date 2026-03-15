@@ -15,7 +15,6 @@ const execAsync = promisify(exec);
 
 // Google OAuth Configuration for Gemini
 const CLIENT_ID = '681255809395-oo8ft2oprdrnp9e3aqf6av3hmdib135j.apps.googleusercontent.com';
-const CLIENT_SECRET = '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';
 const AUTHORIZE_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const DEFAULT_PORT = 54545;
@@ -97,7 +96,6 @@ async function exchangeCodeForTokens(
         body: new URLSearchParams({
             grant_type: 'authorization_code',
             client_id: CLIENT_ID,
-            client_secret: CLIENT_SECRET,
             code: code,
             code_verifier: verifier,
             redirect_uri: `http://localhost:${port}/oauth2callback`,
